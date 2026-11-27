@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### field-collection-apps (new)
+- Skill for volunteer door-to-door work: building register from OpenStreetMap (Overpass links incl. mirror for the
+  406 in-app-browser block, residential filter, full names kept with flat ranges, 25 m matching with missing /
+  name-differs / same report), building-survey app, collection book with Cash/UPI, Firestore rules that the user
+  must publish, last-year map, print route maps from screenshots, QR, charts, credits. `scripts/osm_register.py`
+  with 9 offline checks. Distilled from the IIT Bombay Saraswati Pujo chanda tracker.
+
 ### apps
 - Road Check 0.1.0 (experimental): logs road roughness while riding. Up-down shake from the accelerometer projected
   on gravity, 20 m stretches by distance, sharp bumps, curve radius, speed-adjusted index with "no score" under

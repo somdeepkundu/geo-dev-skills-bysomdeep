@@ -1,6 +1,6 @@
 # geo-dev-skills
 
-Claude skills for building field and map web apps. Two are distilled from apps that were used in the field or
+Claude skills for building field and map web apps. (Four skills; see the table.) Two are distilled from apps that were used in the field or
 published on the web: **phone-field-sensors** (GPS, compass, camera look direction, tilt, footprints, offline
 capture, Android) and **geo-temporal-webapp** (maps and time: timelines, playheads, georeferencing, explorers,
 seeded simulations, offline tiles). The third, **phone-sensor-lab**, is experimental: more sensors on top of
@@ -14,6 +14,7 @@ exists, because the failures it prevents are quiet.
 | `skills/phone-field-sensors` | Compass and camera heading, tilt, GPS smoothing, footprints, IndexedDB capture, video with a 1 s sensor log, camera freeze recovery, ZIP/CSV/GeoJSON/SRT export, Capacitor Android | CropView v3.6, FloodView 1.1, Powai Lake Survey 1.1 |
 | `skills/phone-sensor-lab` *(experimental)* | Compass trust (gyroscope vs compass), gravity tilt, stillness, steps and dead reckoning, green cover and sky gap, sound level, external RTK GNSS, Bluetooth sensors and pressure height, AR camera height, NFC plot tags | Built on phone-field-sensors; synthetic tests only |
 | `skills/geo-temporal-webapp` | Event timelines, "live now", zone-locked clocks, `?demo=` time, georeferencing schematic maps, map explorers, seeded simulations, offline tiles | LitFest Companion 1.0, Mumbai Epidemic Simulator 1.1, Durga Pujo Map, FloodView/CropView explorers |
+| `skills/field-collection-apps` | Door-to-door collection and surveys: a building register from OpenStreetMap, a survey app to verify names on the ground, a live collection book (Cash/UPI), last-year maps and heatmaps, print route maps, QR codes, year-on-year charts | IIT Bombay Saraswati Pujo chanda tracker (Campus Chanda, Building Survey, 2026) |
 
 ## Test apps
 
@@ -58,6 +59,7 @@ python3 skills/geo-temporal-webapp/scripts/test_template.py --app my-app
 | `node apps/road-check/test_road_core.mjs` | Road Check maths on synthetic rides: pose independence, distance segments, bumps, curves, GPS gaps and jumps, LLM export, self-contained offline list (77 checks) |
 | `python3 apps/road-check/test_road_check.py` | Road Check with a simulated phone: ride, black screen, pause, summary, ZIP, reload, offline with the worker on and the network off (92 checks) |
 | `node skills/geo-temporal-webapp/scripts/test_libs.mjs` | Time, georeferencing and explorer helpers (50 checks) |
+| `python3 skills/field-collection-apps/scripts/test_osm_register.py` | Name tidying, residential filter, duplicate merge, 25 m matching against an existing list (9 checks) |
 | `python3 skills/geo-temporal-webapp/scripts/test_template.py` | Headless timeline app: states, playhead, escaping, CSP, phone width (16 checks) |
 
 ## Conventions
