@@ -15,7 +15,7 @@ Build in this order. Each step is useful alone, and each later step depends on t
 
 1. Building register (OSM + your own list) → `references/osm-register.md`, `scripts/osm_register.py`
 2. Survey app to verify it on the ground → `references/apps.md`
-3. Collection book that uses only register names → `references/apps.md`
+3. Collection book that uses only register names → `references/apps.md`, `references/collection-book.md`
 4. Maps and charts for the meeting → `references/maps-and-charts.md`
 
 ## 1. The building register
@@ -67,8 +67,15 @@ Full layout and data model in `references/apps.md`. The decisions that mattered:
 
 - Building dropdown fed only by the register; "+ Add a building" pins on satellite, so new names enter the
   register, not free text.
-- Per entry: room/flat, floor, amount, **Cash | UPI** pill toggle on the same line as the amount (no emojis;
-  users asked twice), status (given / not found / said no), volunteer name, time.
+- Per entry: room/flat, floor, amount, **Cash | UPI | Cheque** pills on the amount's line (no emojis;
+  users asked twice), status (given / not found / said no), volunteer name, optional bill book no. and
+  comments, time. Payment starts unselected and clears after each save; warn (don't block) on missing
+  floor, room or collector. Full field list in `references/collection-book.md`.
+- Edit/remove only for 10 minutes after saving, enforced in Firestore rules as well as the UI.
+- A tick after each save; collector colour dots; a third **Insights** page (running total, daily
+  Cash/UPI/Cheque, day maps, best 15-minute slots, "Go back to" by floor) with tap-for-value charts.
+- First-time tour per tab, replayed from a **?** button; version number and change history from git,
+  volunteers listed on the Citations page.
 - "Nearest buildings left" with last year's amount faint beside each, and a **Map** button that jumps to the
   map tab, flies to the building and pulses a red ring for ~9 s.
 - Campus map tab: circles by status/amount; same satellite→street fallback; call `invalidateSize()` when a

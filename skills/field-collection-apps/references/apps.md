@@ -8,7 +8,7 @@ All three apps are static HTML in one Firebase Hosting site (`cleanUrls: true`):
 | collection | doc id | fields | who writes |
 |---|---|---|---|
 | `members` | auth uid | `k` (password), `ts` | create once, rule checks `k` |
-| `entries` | auto | `b, room, floor, name, amt (int), status, who, ts, pay?` | members, create only |
+| `entries` | auto | `b, room, floor, name, amt (int), status, who, ts, pay?, note?, bill?` | members; update/delete only within 10 min (`fresh()`) |
 | `buildings` | auto | `n, lat, lng, ts` | members, create only |
 | `survey` | slug of original name, or `osm-<slug>`, or `new-<slug>-<time>` | `orig, n, lat, lng, kind (ok/fix/new/gone), note, who, ts` | members, create/update |
 | `done` | building | free | members |

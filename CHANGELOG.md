@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### field-collection-apps (update)
+- New `references/collection-book.md`: field list with missing-field warnings, payment reset after each save,
+  Cheque, bill book no. and comments; 10-minute edit/remove enforced in Firestore rules; password change that
+  signs everyone out; collector colours; Insights page with interactive SVG charts and 15-minute "best time"
+  slots; "Go back to" by floor; per-tab tours with a ? button; version and history from git; volunteers credits.
+
 ### field-collection-apps (new)
 - Skill for volunteer door-to-door work: building register from OpenStreetMap (Overpass links incl. mirror for the
   406 in-app-browser block, residential filter, full names kept with flat ranges, 25 m matching with missing /
