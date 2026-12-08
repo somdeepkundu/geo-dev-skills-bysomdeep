@@ -140,3 +140,47 @@ Think → act → **check the result** → report. Before saying something is li
 (`gh run list -L 1`) and the version matches. Version = commit count, so the local clone must not be
 shallow (`git fetch --unshallow`); a shallow clone gave numbers 21 short once. State the version with
 every change. When a push is held for approval, show the screenshot and ask in one line.
+
+## Another round of the same app (hostels, a second ward)
+- Same `index.html`, decided by path: `const HOSTEL=/^\/hostel/.test(location.pathname)`, and
+  `ADMIN=/^\/(hostel-)?insights/`. One helper `C=n=>HOSTEL?'h'+n:n` prefixes every collection
+  (`hentries`, `hdone`, `hbuildings`, `hactive`, `hmembers`, `hadmins`), so the rounds never mix
+  and the first round's numbers don't move.
+- The register is that round's own list (hostels from the footprints file, centroid per name;
+  a missing one is added with "+ Add a hostel not in list"). Relabel in one block: Building → Hostel,
+  "Room / Qtr no." → "Wing + room", placeholder name fits the people met (student, not Prof.).
+- **Own look** so nobody mixes them up (users asked): a `body.hostel` layer of variables, e.g.
+  swan white + peacock teal, lotus pink accent, same layout. Plus a light/dark switch beside **?**
+  (`body.hostel.dark`, remembered per phone, follows `prefers-color-scheme` first time). In dark,
+  check every pale button (the "Find … near me" one was missed).
+- The deploy step writes `hostel.html` and `hostel-insights.html` from `index.html` (own og text),
+  like `insights.html`.
+- Rules: copy the data blocks with `h` prefixes and `hmember()/hadmin()`, each round its own
+  passwords. Ask the user for passwords; if they skip, pick and say so plainly.
+
+## One overall page for the committee (`/total`)
+Small separate `total.html`, own password (`tadmins/{uid}` + `top()`), and add `|| top()` to the
+read rule of each round's entries. Shows grand total, campus vs hostel bar, Cash/UPI/Cheque split,
+day-by-day stacked bars, every hostel and top buildings. Give the user copy-paste share messages:
+volunteers get only book links; committee gets insights + total.
+
+## Database reads: the free limit that actually runs out
+- Spark plan never charges; when a limit is hit the app just stops until the daily reset
+  (midnight US Pacific = 1:30 pm IST). Writes stay tiny; **reads** are the risk: a plain
+  `onSnapshot(collection)` reads **every entry on every open**, refresh, tab switch, WhatsApp
+  in-app browser and reconnect after the screen was off. 300 entries × ~90 opens = 37k of 50k
+  on a testing evening. At 8–9k entries by the end, only ~5 opens a day would fit.
+- Fix (`scripts/book-cache.js`, `liveBook(fs,col,key,onChange)`): keep the book in **IndexedDB**
+  (not localStorage: ~5 MB per site, and campus + hostel + total share an origin), one copy per
+  collection shared by all pages. On open, listen only to `where('ts','>=', newestSaved - 20 min)`;
+  entries older than that cannot change because rules allow edit/remove only within 10 minutes and
+  create only with `ts` within ±5 min of server time. Inside the window, drop saved docs and take
+  the snapshot's (so removes show). Empty phone = one full read.
+- No daily full re-download (9k reads × phones). Instead a **Refresh all** link (Insights and
+  /total) clears the store, for after a console edit.
+- Live feel is unchanged: new entries, who-is-where and edits within 10 min still arrive in a
+  second. Users worry "will we lose who gave what?": say the database keeps everything; only the
+  re-download is skipped.
+- Tell the user where to look: Firebase → Usage and billing (Spark, "No cost", % of daily quota)
+  and Firestore → Usage (reads per hour, peak listeners). Test the cache with fake-indexeddb in
+  node (9,000 docs: first open 9,000 reads, reopen only the window).

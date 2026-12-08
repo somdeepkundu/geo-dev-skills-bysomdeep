@@ -74,7 +74,7 @@ Full layout and data model in `references/apps.md`. The decisions that mattered:
 - Edit/remove only for 10 minutes after saving, enforced in Firestore rules as well as the UI.
 - A tick after each save; collector colour dots; a third **Insights** page (running total, daily
   Cash/UPI/Cheque, day maps, best 15-minute slots, "Go back to" by floor) with tap-for-value charts.
-- Two apps from one file (field book at `/`, committee Insights at `/insights`, own password), live
+- Two apps from one file (field book at `/`, committee Insights at `/insights`, own password); more rounds (`/hostel`) with own look and data, one `/total` page; keep the book on the phone so reads stay inside the free limit (`scripts/book-cache.js`); live
   "who is where" markers, a big in-app number pad, liquid-glass look; see `references/collection-book.md`.
 - First-time tour per tab, replayed from a **?** button; version number and change history from git,
   volunteers listed on the Citations page.
