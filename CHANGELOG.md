@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### field-collection-apps (update 3)
+- Desktop grid layout guidance and `scripts/viewport_check.py` (phone/tablet/desktop screenshots); note on mobile-agent-testers.
+
 ### field-collection-apps (update 2)
 - Book/committee split, live presence, number pad, 3D map and compass fixes, 9:30 pm chart cut-off,
   liquid-glass layer, web-quality audit fixes, and the check-before-report loop with version numbers.

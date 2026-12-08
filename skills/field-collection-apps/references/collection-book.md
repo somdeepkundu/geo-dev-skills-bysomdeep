@@ -184,3 +184,21 @@ volunteers get only book links; committee gets insights + total.
 - Tell the user where to look: Firebase → Usage and billing (Spark, "No cost", % of daily quota)
   and Firestore → Usage (reads per hour, peak listeners). Test the cache with fake-indexeddb in
   node (9,000 docs: first open 9,000 reads, reopen only the window).
+
+## Desktop layout (phones first, but don't waste a laptop screen)
+The single 760 px column that is right on a phone leaves two thirds of a laptop empty. Keep the phone
+layout untouched and add one `@media (min-width:1100px)` block that turns each page into a grid:
+- **Entry:** form in a fixed column (420–520 px), Recent beside it.
+- **Map page:** map on the left, `position:sticky`, `height:calc(100vh - 150px)`; legend, time slider,
+  timeline, number cards and folded lists in a right column (min 380 px).
+- **Insights:** number cards (and the open card's detail panel, scrollable) in a sticky left column of
+  380–440 px; charts flow in two columns on the right (three from 1500 px); wide cards such as day maps
+  and "Go back to" span the chart columns (`:has()` selects the card by its chart id).
+- Raise `main` max-width to about 1360 px. Use `#section:not(.hide)` so hidden tabs stay hidden.
+Check with `scripts/viewport_check.py` at phone, tablet and desktop sizes and look at the screenshots.
+
+## Testing with agents
+pierridotite/mobile-agent-testers (MIT) runs persona agents on iOS Simulators/Android emulators via
+GitHub Actions, for native/Flutter/React Native/Capacitor apps. A plain web app does not need it:
+`viewport_check.py` plus the Playwright smoke tests cover layout; wrap the app with Capacitor first if a
+real-device persona run is wanted.
