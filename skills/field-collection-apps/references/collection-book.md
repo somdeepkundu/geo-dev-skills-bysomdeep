@@ -82,3 +82,61 @@ MutationObserver that clears the tip fire on the guide line you just inserted. I
 Every new field (`pay`, `note`, `bill`) is refused until the user publishes rules. Always end with the
 **full** rules block in one copy-paste code fence and "Firebase → Firestore → Rules → replace → Publish",
 and say what fails until they do.
+
+## Two apps from one file: the book and the committee view
+- `/` is the field book (Entry + Map); `/insights` is the committee app (Insights + Map), **own password**
+  stored in a separate `admins/{uid}` collection with its own `admin()` rule. Committee reads only.
+- Decide with `const ADMIN=/^\/insights/.test(location.pathname)`; remove the tabs the other app must not
+  have, before anything renders.
+- The book shows **no money totals**: hide amount columns, CSV, ₹ in map popups; size circles by homes
+  visited. Add what helps at the door instead: buildings left, % to go, homes to go back to, "Go back to"
+  list on the map page. Say plainly that hiding is on screen only (each phone still receives entries).
+- Don't call collectors "volunteers" in the book's own wording if the user asks.
+- Link previews need **their own HTML file** (crawlers don't run JS): a deploy step writes
+  `insights.html` from `index.html` with its own og:title/description/image/url; Hosting `cleanUrls`
+  serves it at `/insights`. Make the og image from the same SVG with a changed title.
+
+## Who is where, live
+One `active/{uid}` doc per phone `{b, who, ts}`, written when a building is picked or an entry saved.
+Moving overwrites it (old spot clears itself); hide anything older than 10 min; own phone never shown.
+Show a "● Now: Sayak at H1" line with a blinking dot and a pulsing ring + name label on the map; repaint
+every 30 s. Rule: read member/admin; write only own uid, keys `b, who, ts`.
+
+## Big number pad
+Room, amount and bill no. use `inputmode="none"` and an in-app pad (56 px keys): letters row A–E for
+rooms, quick amounts 51/101/251/501, leading zeros kept, Next moves field → field (room → floor picker),
+"Full keyboard" escape for odd room names. Keeps the phone keyboard from covering the form.
+
+## Map lessons
+- Leaflet buttons with `disableClickPropagation` never reach a document click handler: bind the handler
+  on the button itself (the compass button looked dead for this reason).
+- Look-direction arrow: small arrowhead (about dot size) tucked against the dot plus a soft beam; hide it
+  until the compass gives a reading, and toast if none comes in 5 s.
+- MapLibre 3D on phones: own double-tap (`pointerup` pair < 380 ms, < 48 px, zoom after 40 ms), delay
+  popups ~330 ms so a double-tap doesn't open one, `maxBounds` to the DEM area, `minZoom`, `maxPitch` 70,
+  sky-coloured container background, zoom-scaled circle radius, `pitchAlignment:'viewport'` for the
+  location dot, `pixelRatio` capped at 2, a ⌂ back-to-campus button, Satellite/Street toggle.
+
+## Charts
+"Best time to knock": 15-minute slots, entries after **9:30 pm hidden by default** with a
+"Show N after 9:30 pm" toggle (late catch-up saves squash the real pattern).
+
+## Look: liquid glass in the same palette
+Add as a layer at the end of the CSS: frosted cards
+`linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,250,228,.34))` + `backdrop-filter:blur(14px)
+saturate(1.5)`, white 1 px rim, inset top highlight, warm soft shadow, radius 18–22 px; tabs in one glass
+capsule with the selected one in dark glass; glossy primary button; slowly drifting warm glows behind.
+Keep blur off the map. Honour `prefers-reduced-motion` and `prefers-reduced-transparency` (solid cards).
+Darken `--muted` so text passes contrast on glass.
+
+## Quality pass (web-quality-skills, MIT, addyosmani)
+Run Lighthouse on a local copy (live host may be unreachable), mobile, both apps. Usual fixes: low-opacity
+text, buttons without names, heading order, oversized logo (512 → 192 px), map CSS loaded non-blocking
+(`media="print" onload`), and Firebase Hosting `headers`: 7-day cache for images/fonts, 1 h for
+json/js/css, `nosniff` and `Referrer-Policy`.
+
+## Working loop (the user asked for this explicitly)
+Think → act → **check the result** → report. Before saying something is live: the deploy run succeeded
+(`gh run list -L 1`) and the version matches. Version = commit count, so the local clone must not be
+shallow (`git fetch --unshallow`); a shallow clone gave numbers 21 short once. State the version with
+every change. When a push is held for approval, show the screenshot and ask in one line.

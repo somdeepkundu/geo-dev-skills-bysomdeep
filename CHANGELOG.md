@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### field-collection-apps (update 2)
+- Book/committee split, live presence, number pad, 3D map and compass fixes, 9:30 pm chart cut-off,
+  liquid-glass layer, web-quality audit fixes, and the check-before-report loop with version numbers.
+
 ### field-collection-apps (update)
 - New `references/collection-book.md`: field list with missing-field warnings, payment reset after each save,
   Cheque, bill book no. and comments; 10-minute edit/remove enforced in Firestore rules; password change that
