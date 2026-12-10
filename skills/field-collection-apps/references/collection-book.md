@@ -202,3 +202,31 @@ pierridotite/mobile-agent-testers (MIT) runs persona agents on iOS Simulators/An
 GitHub Actions, for native/Flutter/React Native/Capacitor apps. A plain web app does not need it:
 `viewport_check.py` plus the Playwright smoke tests cover layout; wrap the app with Capacitor first if a
 real-device persona run is wanted.
+
+## Lessons from the third evening
+- **Changing the password loses entries unless the team refreshes first.** Phones signed in with the old
+  password have every save refused. Before giving the user new rules, tell them: everyone refreshes and
+  enters the new password before the next door. In the app: on `permission-denied` say "Password
+  changed", stash the unsaved entry in `sessionStorage`, reload to the password screen and restore it.
+  Never fall back to "saved without payment" on a rules error.
+- **The user may prefer no on-phone copy of the book.** An IndexedDB cache that only fetches recent
+  entries cuts reads a lot, but if trust in "what I see is saved" matters more, read the live collection
+  and warn about the 50,000 reads/day Spark limit (reset ~1:30 pm IST). Check Firestore → Usage next day.
+- **Lock after an hour idle:** store last activity per app in `localStorage`; on open, on return to the
+  tab or on the first touch after an hour, ask for the password again.
+- **Don't cut late entries out of charts by guessing.** A 9:30 pm / long-lull filter hid real collection;
+  the user asked to remove it. Count every entry.
+- **No competitive wording** ("race", ranks, #1). A per-team "Tonight, by team" list of homes visited and
+  % gave, folded, is for the team's own reference. Today's ₹ total can sit in its folded heading.
+- **Book layout:** Your entries (your team's last 10, 2 shown; match teams by name tokens, first four
+  letters, any order), then folded "Tonight, by team" and "Everyone's latest". Under Save: two buttons
+  on one line, "Partly done · next building" (needs a repeat visit; listed as "come back" under the
+  nearest buildings) and a smaller "✓ Fully done".
+- **Who is where:** "Now:" names are buttons; tapping opens the map on that team. Presence carries
+  `lat,lng` only if the phone already allows location (`navigator.permissions` says granted; never prompt
+  for it), refreshed every 2 min while in use. Rule: `active` keys `b, who, ts, lat, lng`.
+- **Committee app "All entries":** newest first, search (building, room, donor, collector, bill no.,
+  comment), filters for status, payment, collector, day, a "N match · ₹X" line, tap a row for every
+  field, 50 at a time. Hide "Show more" with `style.display` (a `hidden` attribute loses to a class rule).
+- **Versions:** `VERSION` file, major.minor.patch, big feature +0.1, fix +0.0.1, written in each commit as
+  a `Version:` trailer; `tools/history.py` lists them on the Citations page.

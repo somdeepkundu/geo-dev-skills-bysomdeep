@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### field-collection-apps (update 4)
+- Third-evening lessons: safe password changes, live vs cached book, idle lock, no guessed cut-offs, no
+  competitive wording, book layout with partly/fully done, tap-a-team live location, All entries list, versions.
+
 ### field-collection-apps (update 3)
 - Desktop grid layout guidance and `scripts/viewport_check.py` (phone/tablet/desktop screenshots); note on mobile-agent-testers.
 
